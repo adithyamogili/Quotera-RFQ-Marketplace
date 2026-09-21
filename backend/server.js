@@ -12,12 +12,12 @@ const authorizeRoles = require("./middleware/roleMiddleware");
 const app = express();
 const prisma = new PrismaClient();
 
-app.use(
-  cors({
-    origin: "http://localhost:3000",
-  })
-);
-
+app.use(cors({
+  origin: [
+    "http://localhost:3000",
+    "https://quotera-rfq-marketplace.vercel.app"
+  ]
+}));
 app.use(express.json());
 
 const PORT = process.env.PORT || 5000;
