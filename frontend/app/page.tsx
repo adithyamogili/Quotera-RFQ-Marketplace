@@ -1,4 +1,6 @@
+
 import Link from "next/link";
+import BrowseRFQsButton from "./BrowseRFQsButton";
 
 export default function Home() {
   return (
@@ -82,12 +84,7 @@ export default function Home() {
                 </span>
               </Link>
 
-              <Link
-                href="/supplier"
-                className="inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white px-7 py-3.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:-translate-y-0.5 hover:border-gray-300 hover:bg-gray-50"
-              >
-                Browse RFQs
-              </Link>
+              <BrowseRFQsButton />
             </div>
           </div>
 
@@ -367,12 +364,9 @@ export default function Home() {
                 Create an RFQ
               </Link>
 
-              <Link
-                href="/supplier"
+              <BrowseRFQsButton
                 className="rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
-              >
-                Browse RFQs
-              </Link>
+              />
             </div>
           </div>
         </div>
@@ -397,4 +391,4 @@ export default function Home() {
       </footer>
     </main>
   );
-};
+}
