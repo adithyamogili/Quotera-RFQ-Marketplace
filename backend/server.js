@@ -23,16 +23,25 @@ if (process.env.NODE_ENV === "production") {
 // Security headers.
 app.use(helmet());
 
-// Allow requests from the deployed frontend and local development frontend.
-// Requests without an Origin header (for example, curl/health checks) are allowed.
+
+// Allow the production frontend, local development, and Quotera Vercel previews.
 const allowedOrigins = [
   "http://localhost:3000",
   "https://quotera-rfq-marketplace.vercel.app",
 ];
 
+const isAllowedVercelPreview = (origin) =>
+  /^https:\/\/quotera-rfq-marketplace-[a-z0-9-]+-adithya-e2fb\.vercel\.app$/.test(
+    origin
+  );
+
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (
+      !origin ||
+      allowedOrigins.includes(origin) ||
+      isAllowedVercelPreview(origin)
+    ) {
       return callback(null, true);
     }
 
@@ -41,6 +50,7 @@ app.use(cors({
   methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
 }));
+
 
 // Keep JSON request bodies small to reduce unnecessary memory usage.
 app.use(express.json({ limit: "10kb" }));
